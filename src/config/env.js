@@ -12,7 +12,11 @@ export const config = {
     process.env.BETTER_AUTH_SECRET || "t06COGp5XEBVzx6QdXI4eojlrnFaZAYO",
   betterAuthUrl:
     process.env.BETTER_AUTH_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:5000"),
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:5000"),
   clientUrl: (process.env.CLIENT_URL || "http://localhost:3000").replace(/\/+$/, ""),
   serverUrl: (process.env.SERVER_URL || "http://localhost:5000").replace(/\/+$/, ""),
   googleClientId: process.env.GOOGLE_CLIENT_ID || "",
@@ -21,6 +25,7 @@ export const config = {
   sslStorePass: (process.env.SSLCOMMERZ_STORE_PASS || "qwerty").trim(),
   sslIsLive: String(process.env.SSLCOMMERZ_IS_LIVE || "false").toLowerCase() === "true",
   geminiApiKey: (process.env.GEMINI_API_KEY || "").trim(),
+  geminiModel: (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim(),
   imgbbApiKey: (process.env.IMGBB_API_KEY || "").trim(),
 };
 

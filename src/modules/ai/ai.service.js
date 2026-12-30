@@ -20,6 +20,44 @@ function getGeminiClient() {
   return new GoogleGenAI({ apiKey: config.geminiApiKey });
 }
 
+async function generateWithGeminiCascade(client, contents, genConfig) {
+  const candidateModels = [
+    ...new Set([
+      config.geminiModel || "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite",
+      "gemini-3-flash-preview",
+      "gemini-2.5-flash",
+    ]),
+  ];
+
+  let lastErr = null;
+  for (const modelName of candidateModels) {
+    try {
+      const response = await client.models.generateContent({
+        model: modelName,
+        contents,
+        config: genConfig,
+      });
+      return { response, modelName };
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err?.message || "");
+      const code = err?.status || err?.statusCode || 0;
+      // Cascade to next available Gemini model on 404 (retired), 503 (high demand), or 500
+      if (
+        code === 404 ||
+        code === 503 ||
+        code === 500 ||
+        /not found|no longer available|high demand|unavailable|overloaded/i.test(msg)
+      ) {
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr || new Error("No supported Gemini model available.");
+}
+
 function matchRelevantBatches(openBatches, userPrompt) {
   const q = String(userPrompt || "").toLowerCase();
   const tokens = q
@@ -159,15 +197,15 @@ ${activeCrops.map((c) => `${c.name} (${c.category}, ${c.season})`).join("; ")}
 ${recentTurns ? `RECENT CONVERSATION:\n${recentTurns}\n` : ""}
 BUYER QUESTION: ${cleanMessage}`;
 
-      const response = await client.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
-        config: {
+      const { response, modelName } = await generateWithGeminiCascade(
+        client,
+        prompt,
+        {
           systemInstruction: KRISHIHAAT_SYSTEM_INSTRUCTION,
           temperature: 0.45,
           maxOutputTokens: 450,
-        },
-      });
+        }
+      );
 
       const replyText = String(response?.text || "").trim();
       if (replyText) {
@@ -186,7 +224,7 @@ BUYER QUESTION: ${cleanMessage}`;
             harvestDate: b.harvestDate,
             image: b.image,
           })),
-          source: "gemini-2.5-flash",
+          source: modelName,
         };
       }
     } catch (err) {
@@ -276,19 +314,19 @@ Return strict JSON with keys:
   ]
 }`;
 
-      const response = await client.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
-        config: {
+      const { response, modelName } = await generateWithGeminiCascade(
+        client,
+        prompt,
+        {
           systemInstruction: KRISHIHAAT_SYSTEM_INSTRUCTION,
           responseMimeType: "application/json",
           temperature: 0.4,
-        },
-      });
+        }
+      );
 
       const parsed = JSON.parse(String(response?.text || "{}"));
       if (parsed?.storageSteps && Array.isArray(parsed.recipes)) {
-        return { tips: parsed, source: "gemini-2.5-flash" };
+        return { tips: parsed, source: modelName };
       }
     } catch (err) {
       console.warn("[KrishiHaat AI Tips Fallback]", err?.message);
@@ -477,15 +515,15 @@ Return strict JSON:
   "pricingRationale": "1-2 sentences explaining why this BDT/kg price is fair for both farmer and buyer"
 }`;
 
-      const response = await client.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
-        config: {
+      const { response, modelName } = await generateWithGeminiCascade(
+        client,
+        prompt,
+        {
           systemInstruction: KRISHIHAAT_SYSTEM_INSTRUCTION,
           responseMimeType: "application/json",
           temperature: 0.5,
-        },
-      });
+        }
+      );
 
       const parsed = JSON.parse(String(response?.text || "{}"));
       if (parsed?.suggestedTitle && parsed?.description) {
@@ -501,7 +539,7 @@ Return strict JSON:
               parsed.pricingRationale ||
               `Benchmarked against ${comparableBatches.length} live KrishiHaat batches in ${resolvedCategory}.`,
           },
-          source: "gemini-2.5-flash",
+          source: modelName,
         };
       }
     } catch (err) {
