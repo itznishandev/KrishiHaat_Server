@@ -330,7 +330,7 @@ export async function seedKrishiHaatDatabase({ force = false } = {}) {
       averageRating: 4.8,
       reviewCount: 4,
       description:
-        "Picked before 6:00 AM with fresh leafy stems attached to retain moisture and natural sweetness. Dispatched same afternoon viaexpress cold-van route.",
+        "Picked before 6:00 AM with fresh leafy stems attached to retain moisture and natural sweetness. Dispatched same afternoon via express cold-van route.",
     },
     {
       crop: "Chinigura Aromatic Rice",

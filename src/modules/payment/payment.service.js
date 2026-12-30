@@ -103,7 +103,9 @@ async function validateSslCommerzTransaction({ valId, tranId, expectedAmount, fa
   // Check signed fallback signature if external sandbox gateway was offline
   if (fallbackSig) {
     const expectedSig = signFallbackToken(tranId, expectedAmount);
-    if (fallbackSig === expectedSig) {
+    const a = Buffer.from(fallbackSig, "utf8");
+    const b = Buffer.from(expectedSig, "utf8");
+    if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
       return {
         isValid: true,
         valId: valId || `VAL-${tranId}`,
