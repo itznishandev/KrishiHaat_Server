@@ -161,7 +161,7 @@ const SEED_CROPS = [
     category: "Honey & Dairy",
     season: "April to June",
     image:
-      "https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80",
     description:
       "Unheated wildflower mangrove honey collected ethically by traditional Moualis from Khalisha blossoms in Satkhira.",
     isActive: true,
