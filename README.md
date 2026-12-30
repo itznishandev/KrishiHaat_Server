@@ -4,7 +4,8 @@ Modular **Express.js + Mongoose + BetterAuth + SSLCommerz + Google Gemini AI** b
 
 - **Server Repository**: [https://github.com/itznishandev/KrishiHaat_Server](https://github.com/itznishandev/KrishiHaat_Server)
 - **Client Repository**: [https://github.com/itznishandev/KrishiHaat_Client](https://github.com/itznishandev/KrishiHaat_Client)
-- **Live Site URL**: [https://krishihaat-client.vercel.app](https://krishihaat-client.vercel.app)
+- **Live Site URL**: [https://krishihaatclient.vercel.app](https://krishihaatclient.vercel.app)
+- **Live Server API URL**: [https://krishi-haat-server-seven.vercel.app](https://krishi-haat-server-seven.vercel.app)
 
 ---
 

@@ -90,6 +90,8 @@ export function getBetterAuth() {
       "http://localhost:3000",
       "http://127.0.0.1:3000",
       "http://localhost:5000",
+      "https://krishihaatclient.vercel.app",
+      "https://krishi-haat-server-seven.vercel.app",
       "https://krishihaat.vercel.app",
       "https://*.vercel.app",
       "https://*.netlify.app",
