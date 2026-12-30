@@ -1,0 +1,36 @@
+{
+  "name": "krishihaat-server",
+  "version": "1.0.0",
+  "description": "Modular Express + Mongoose REST API for KrishiHaat — Farm-to-Home Harvest Pre-Order Platform",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "seed": "node src/seed/seedKrishiHaat.js --run"
+  },
+  "keywords": [
+    "krishihaat",
+    "express",
+    "mongoose",
+    "mongodb",
+    "better-auth",
+    "jwt",
+    "sslcommerz",
+    "gemini"
+  ],
+  "author": "itznishandev",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "bcryptjs": "^2.4.3",
+    "better-auth": "^1.7.7",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.13.0",
+    "mongoose": "^8.10.1"
+  }
+}
